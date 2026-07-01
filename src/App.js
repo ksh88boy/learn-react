@@ -1,23 +1,32 @@
-import logo from './logo.svg';
-import './App.css';
+import Title from "./components/Title";
+import Greeting from './components/Greeting';
+import Counter from './components/Counter';
+import Button from './components/Button';
+import { useState } from 'react';
+
+
 
 function App() {
+  //logic
+  const [userName, setUserName] = useState("")
+
+  const handleButtonClick = (data) => {
+    console.log("event호출!!", data); 
+    setUserName(data)   
+  }
+
+  // view 
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      Hello React
+      <Title />
+      <Greeting userName = {userName}/>
+      <Button onButtonClick={handleButtonClick} />      
+      <Greeting userName="김민성"/>
+      <Greeting userName="김상호"/>
+      <Greeting userName="김승연"/>
+      <Greeting userName="노태호"/>
+      <Counter/>
     </div>
   );
 }
